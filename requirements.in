@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]
+nh3
+mammoth
+markdown-it-py
+pillow
+python-multipart
+itsdangerous

@@ -1,0 +1,115 @@
+annotated-doc==0.0.7
+    # via
+    #   -r requirements.txt
+    #   fastapi
+annotated-types==0.8.0
+    # via
+    #   -r requirements.txt
+    #   pydantic
+anyio==4.16.0
+    # via
+    #   -r requirements.txt
+    #   fastapi
+    #   httpx
+    #   starlette
+certifi==2026.11.20
+    # via
+    #   httpcore
+    #   httpx
+click==8.5.1
+    # via
+    #   -r requirements.txt
+    #   uvicorn
+cobble==0.1.4
+    # via
+    #   -r requirements.txt
+    #   mammoth
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via pytest
+fastapi==0.168.4
+    # via -r requirements.txt
+h11==0.16.0
+    # via
+    #   -r requirements.txt
+    #   httpcore
+    #   uvicorn
+httpcore==1.0.9
+    # via httpx
+httpx==0.29.0
+    # via -r requirements-dev.in
+idna==3.22
+    # via
+    #   -r requirements.txt
+    #   anyio
+    #   httpx
+iniconfig==2.3.1
+    # via pytest
+itsdangerous==2.2.0
+    # via -r requirements.txt
+mammoth==1.13.1
+    # via -r requirements.txt
+markdown-it-py==4.4.0
+    # via -r requirements.txt
+mdurl==0.1.2
+    # via
+    #   -r requirements.txt
+    #   markdown-it-py
+nh3==0.3.8
+    # via -r requirements.txt
+opentelemetry-api==1.46.2
+    # via
+    #   -r requirements.txt
+    #   fastapi
+packaging==26.4
+    # via pytest
+pillow==13.0.0
+    # via -r requirements.txt
+pluggy==1.7.0
+    # via pytest
+psycopg==3.3.10
+    # via -r requirements.txt
+psycopg-binary==3.3.10 ; implementation_name != 'pypy'
+    # via -r requirements.txt
+pydantic==2.14.4
+    # via
+    #   -r requirements.txt
+    #   fastapi
+pydantic-core==2.50.5
+    # via
+    #   -r requirements.txt
+    #   pydantic
+pygments==2.21.1
+    # via pytest
+pytest==9.2.0
+    # via -r requirements-dev.in
+python-multipart==0.0.37
+    # via -r requirements.txt
+sqlalchemy==2.1.10
+    # via -r requirements.txt
+starlette==1.11.2
+    # via
+    #   -r requirements.txt
+    #   fastapi
+typing-extensions==4.16.0
+    # via
+    #   -r requirements.txt
+    #   anyio
+    #   fastapi
+    #   opentelemetry-api
+    #   psycopg
+    #   pydantic
+    #   pydantic-core
+    #   sqlalchemy
+    #   starlette
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   -r requirements.txt
+    #   fastapi
+    #   pydantic
+tzdata==2026.6 ; sys_platform == 'win32'
+    # via
+    #   -r requirements.txt
+    #   psycopg
+uvicorn==0.58.0
+    # via -r requirements.txt

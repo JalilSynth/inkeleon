@@ -1,0 +1,19 @@
+{
+  "name": "docs-editor-bundle",
+  "private": true,
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --format=iife --outfile=../app/static/app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.35.3",
+    "@tiptap/extension-table": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "type": "module"
+}

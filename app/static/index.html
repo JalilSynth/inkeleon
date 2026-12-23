@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkeleon</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/prefs.js"></script>
+</head>
+<body>
+  <p class="demo">Public demo. Anyone can enter as any user, so do not write real or private data.</p>
+  <header id="topbar">
+    <a class="brand" href="#/">inkeleon<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g id="logo"><mask id="eye"><path fill="#fff" d="M0 0h64v64H0z"/><circle cx="46" cy="20.5" r="6" fill="#000"/></mask><g mask="url(#eye)"><path d="M48.64 13.78C46.87 13 41.63 9.87 38 9.1C34.36 8.33 30.33 8.39 26.84 9.13C23.35 9.88 19.83 11.53 17.06 13.56C14.3 15.59 11.87 18.43 10.25 21.3C8.63 24.16 7.63 27.61 7.35 30.75C7.06 33.9 7.55 37.3 8.54 40.16C9.54 43.01 11.31 45.79 13.3 47.89C15.29 49.98 17.93 51.7 20.49 52.73C23.04 53.77 26.01 54.22 28.64 54.11C31.27 54 34.01 53.22 36.24 52.1C38.47 50.97 40.54 49.21 42.02 47.36C43.51 45.52 44.59 43.18 45.14 41.01C45.69 38.84 45.71 36.41 45.33 34.34C44.95 32.26 44.01 30.18 42.87 28.55C41.73 26.93 40.11 25.52 38.51 24.58C36.91 23.65 34.98 23.09 33.26 22.92C31.54 22.75 29.7 23.04 28.19 23.57C26.67 24.1 25.24 25.07 24.18 26.1C23.13 27.13 22.32 28.49 21.84 29.76C21.37 31.03 21.23 32.47 21.33 33.69C21.44 34.92 21.9 36.15 22.46 37.1C23.02 38.05 24.32 39.02 24.69 39.41A2.3 2.3 0 0 0 28.23 36.47C28.06 36.35 27.48 36.11 27.2 35.78C26.92 35.45 26.64 34.98 26.53 34.48C26.42 33.98 26.39 33.35 26.54 32.78C26.69 32.21 26.98 31.56 27.42 31.05C27.86 30.55 28.48 30.05 29.17 29.75C29.85 29.46 30.72 29.26 31.54 29.3C32.37 29.33 33.31 29.54 34.11 29.96C34.92 30.39 35.75 31.04 36.34 31.82C36.94 32.61 37.45 33.63 37.68 34.67C37.9 35.71 37.94 36.94 37.69 38.05C37.44 39.17 36.92 40.38 36.17 41.35C35.43 42.32 34.39 43.26 33.24 43.86C32.09 44.47 30.66 44.91 29.29 44.99C27.92 45.07 26.35 44.86 25 44.33C23.64 43.8 22.23 42.91 21.17 41.81C20.11 40.72 19.15 39.25 18.61 37.74C18.07 36.23 17.8 34.41 17.94 32.74C18.08 31.07 18.61 29.22 19.47 27.69C20.33 26.17 21.63 24.65 23.1 23.57C24.58 22.49 26.46 21.62 28.32 21.24C30.17 20.85 32.33 20.83 34.24 21.28C36.14 21.73 38.82 23.48 39.73 23.92Z"/><path d="M24 14.5Q30 12.5 33.5 6.5Q36 2.5 40.5 5.5Q44 8 47 11L59 22Q63 26.5 58 29.5L50 34Q42 35 36 27Z"/></g></g><circle cx="47.5" cy="20.5" r="3.2"/></svg></a>
+    <div id="identity" class="identity" role="group" aria-label="Demo user">
+      <span id="who"></span>
+      <span id="switcher" class="segments"></span>
+    </div>
+    <div class="comfort">
+      <button id="comfort-button" aria-expanded="false" aria-controls="comfort" aria-label="Aa, reading comfort" title="Reading comfort">Aa</button>
+      <form id="comfort" data-prefs aria-label="Reading comfort" hidden>
+        <fieldset>
+          <legend>Theme</legend>
+          <label><input type="radio" name="theme" value="system"> System</label>
+          <label><input type="radio" name="theme" value="light"> Light</label>
+          <label><input type="radio" name="theme" value="dark"> Dark</label>
+        </fieldset>
+        <fieldset>
+          <legend>Colors</legend>
+          <label><input type="checkbox" name="colors" value="safe"> Color-safe (blue and orange, with extra marks)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Reading font</legend>
+          <label><input type="radio" name="font" value="document"> As in document</label>
+          <label><input type="radio" name="font" value="sans"> Sans</label>
+          <label><input type="radio" name="font" value="serif"> Source Serif</label>
+          <label><input type="radio" name="font" value="legible"> Atkinson Hyperlegible</label>
+        </fieldset>
+        <fieldset>
+          <legend>Text size</legend>
+          <label><input type="radio" name="size" value="small"> Small</label>
+          <label><input type="radio" name="size" value="medium"> Medium</label>
+          <label><input type="radio" name="size" value="large"> Large</label>
+        </fieldset>
+        <fieldset>
+          <legend>Spacing</legend>
+          <label><input type="radio" name="spacing" value="normal"> Normal</label>
+          <label><input type="radio" name="spacing" value="comfortable"> Comfortable</label>
+        </fieldset>
+        <p class="hint">Kept in this browser. Other people do not see these choices.</p>
+        <button type="reset" class="small">Reset</button>
+      </form>
+    </div>
+  </header>
+  <p id="notice" role="alert" hidden></p>
+
+  <main>
+    <p id="loading" role="status">Loading…</p>
+
+    <section id="view-login" class="login" hidden>
+      <svg class="logo big" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/><circle cx="47.5" cy="20.5" r="3.2"/></svg>
+      <h1 tabindex="-1">Write together without overwriting each other</h1>
+      <p>Choose a demo user to start. There is no password.</p>
+      <div id="user-list"></div>
+      <p class="hint">Each browser tab keeps its own user. Open two tabs to see both sides of a shared document.</p>
+    </section>
+
+    <section id="view-list" hidden>
+      <div class="page-head">
+        <h1 tabindex="-1">Documents</h1>
+        <div class="row">
+          <button id="import-button">Import file</button>
+          <button id="new-document" class="primary">New document</button>
+        </div>
+      </div>
+      <input id="import-input" type="file" accept=".txt,.md,.docx" aria-label="File to import" hidden>
+      <p class="hint">Import turns a .txt, .md or .docx file (up to 2 MB and 500,000 characters, 200,000 for .md) into a new document. Images are left out.</p>
+      <h2>Owned by me <span id="owned-count" class="count"></span></h2>
+      <ul id="owned" class="documents"></ul>
+      <h2>Shared with me <span id="shared-count" class="count"></span></h2>
+      <ul id="shared" class="documents"></ul>
+    </section>
+
+    <section id="view-document" hidden>
+      <div class="bar">
+        <div class="head">
+          <a href="#/" class="home" title="All documents"><svg class="stack-icon" aria-hidden="true"><use href="/icons.svg#all-documents"/></svg> <span>All documents</span></a>
+          <input id="title" aria-label="Document title" maxlength="200">
+          <span id="role" class="tag"></span>
+          <span id="status" role="status"></span>
+          <button id="retry" class="small" hidden>Try again</button>
+          <span id="here"></span>
+          <button id="go-sharing" class="small primary">Share</button>
+        </div>
+        <div id="tabs" class="tabs" role="tablist" aria-label="Tools">
+          <button type="button" role="tab" id="tab-file" aria-controls="panel-file" aria-selected="false" tabindex="-1">File</button>
+          <button type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="false" tabindex="-1" data-for="editor">Home</button>
+          <button type="button" role="tab" id="tab-insert" aria-controls="panel-insert" aria-selected="false" tabindex="-1" data-for="editor">Insert</button>
+          <button type="button" role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1">Review</button>
+          <button type="button" role="tab" id="tab-view" aria-controls="panel-view" aria-selected="false" tabindex="-1">View</button>
+          <button type="button" role="tab" id="tab-table" aria-controls="panel-table" aria-selected="false" tabindex="-1" class="special" hidden>Table</button>
+          <button type="button" role="tab" id="tab-picture" aria-controls="panel-picture" aria-selected="false" tabindex="-1" class="special" hidden>Picture</button>
+        </div>
+          <div id="panel-file" class="ribbon" role="tabpanel" aria-labelledby="tab-file" hidden>
+            <div class="groups" role="toolbar" aria-label="File">
+              <div class="group" role="group" aria-label="New">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" id="file-new"><svg class="icon" aria-hidden="true"><use href="/icons.svg#blank-document"/></svg><span>Blank document</span></button><button type="button" class="big" id="file-template"><svg class="icon" aria-hidden="true"><use href="/icons.svg#template"/></svg><span>From template</span></button><button type="button" class="big" id="file-import" title="Turns a .txt, .md or .docx file into a new document"><svg class="icon" aria-hidden="true"><use href="/icons.svg#import"/></svg><span>Import file</span></button></div>
+                </div>
+                <span class="label" aria-hidden="true">New</span>
+              </div>
+              <div class="group" role="group" aria-label="Export">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" id="download-markdown" title="Without colors, fonts, sizes, underline, alignment and images"><svg class="icon" aria-hidden="true"><use href="/icons.svg#markdown"/></svg><span>Markdown (.md)</span></button><button type="button" class="big" id="download-pdf" title="Opens the print window, where you can choose Save as PDF"><svg class="icon" aria-hidden="true"><use href="/icons.svg#print"/></svg><span>Print or PDF</span></button><span class="hint note">Markdown leaves out colors, fonts, sizes, underline, alignment and images.</span></div>
+                </div>
+                <span class="label" aria-hidden="true">Export</span>
+              </div>
+              <div class="group" role="group" aria-label="Document">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" id="history-button"><svg class="icon" aria-hidden="true"><use href="/icons.svg#history"/></svg><span>Version history</span></button><button type="button" class="big" id="delete-document" data-for="owner"><svg class="icon" aria-hidden="true"><use href="/icons.svg#delete"/></svg><span>Delete</span></button></div>
+                </div>
+                <span class="label" aria-hidden="true">Document</span>
+              </div>
+            </div>
+          </div>
+          <div id="panel-home" class="ribbon" role="tabpanel" aria-labelledby="tab-home" hidden>
+            <div class="groups" role="toolbar" aria-label="Home">
+              <div class="group side" role="group" aria-label="Clipboard">
+                <div class="lines">
+                <div class="paste"><button type="button" class="big" data-action="paste" title="Paste (Ctrl+V)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#paste"/></svg><span>Paste</span></button><button type="button" popovertarget="paste-options" title="Paste options" aria-label="Paste options"><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron-down"/></svg></button></div>
+                <div class="stack">
+                  <button data-action="cut" title="Cut (Ctrl+X)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#cut"/></svg><span>Cut</span></button>
+                  <button data-action="copy" title="Copy (Ctrl+C)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#copy"/></svg><span>Copy</span></button>
+                </div>
+                </div>
+                <span class="label" aria-hidden="true">Clipboard</span>
+              </div>
+              <div class="group" role="group" aria-label="Undo">
+                <div class="lines">
+                <div class="line"><span class="segments"><button data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="icon" aria-hidden="true"><use href="/icons.svg#undo"/></svg></button></span></div>
+                <div class="line"><span class="segments"><button data-action="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg class="icon" aria-hidden="true"><use href="/icons.svg#redo"/></svg></button></span></div>
+                </div>
+                <span class="label" aria-hidden="true">Undo</span>
+              </div>
+              <div class="group" role="group" aria-label="Font">
+                <div class="lines">
+                <div class="line"><select id="font" aria-label="Font" title="Font"><option value="">Sans</option><option value="serif">Source Serif</option><option value="legible">Atkinson</option></select><span class="segments"><input id="size" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Font size, from 8 to 72" title="Font size, from 8 to 72"><button popovertarget="sizes" title="Font sizes" aria-label="Font sizes"><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron-down"/></svg></button></span><span class="segments"><button data-action="grow" title="Larger text" aria-label="Larger text"><svg class="icon" aria-hidden="true"><use href="/icons.svg#larger-text"/></svg></button><button data-action="shrink" title="Smaller text" aria-label="Smaller text"><svg class="icon" aria-hidden="true"><use href="/icons.svg#smaller-text"/></svg></button></span><span class="segments"><button data-action="painter" aria-pressed="false" title="Format painter: copy the look of the selected text" aria-label="Format painter"><svg class="icon" aria-hidden="true"><use href="/icons.svg#painter"/></svg></button><button data-action="clear" title="Clear formatting" aria-label="Clear formatting"><svg class="icon" aria-hidden="true"><use href="/icons.svg#clear-format"/></svg></button></span></div>
+                <div class="line"><span class="segments"><button data-action="bold" title="Bold (Ctrl+B)" aria-label="Bold"><svg class="icon" aria-hidden="true"><use href="/icons.svg#bold"/></svg></button><button data-action="italic" title="Italic (Ctrl+I)" aria-label="Italic"><svg class="icon" aria-hidden="true"><use href="/icons.svg#italic"/></svg></button><button data-action="underline" title="Underline (Ctrl+U)" aria-label="Underline"><svg class="icon" aria-hidden="true"><use href="/icons.svg#underline"/></svg></button><button data-action="strike" title="Strikethrough (Ctrl+Shift+S)" aria-label="Strikethrough"><svg class="icon" aria-hidden="true"><use href="/icons.svg#strike"/></svg></button><button data-action="superscript" title="Superscript (Ctrl+.)" aria-label="Superscript"><svg class="icon" aria-hidden="true"><use href="/icons.svg#superscript"/></svg></button><button data-action="subscript" title="Subscript (Ctrl+,)" aria-label="Subscript"><svg class="icon" aria-hidden="true"><use href="/icons.svg#subscript"/></svg></button></span><span class="segments split"><button data-action="highlight" title="Highlight" aria-label="Highlight"><svg class="icon" aria-hidden="true"><use href="/icons.svg#highlight"/></svg><span class="stripe" data-highlight="yellow"></span></button><button popovertarget="highlights" title="Highlight palette" aria-label="Highlight palette"><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron-down"/></svg></button></span><span class="segments split"><button data-action="color" title="Text color" aria-label="Text color"><svg class="icon" aria-hidden="true"><use href="/icons.svg#font-color"/></svg><span class="stripe" data-color="red"></span></button><button popovertarget="colors" title="Text color palette" aria-label="Text color palette"><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron-down"/></svg></button></span></div>
+                </div>
+                <span class="label" aria-hidden="true">Font</span>
+              </div>
+              <div class="group" role="group" aria-label="Paragraph">
+                <div class="lines">
+                <div class="line"><span class="segments"><button data-action="bulletList" title="Bulleted list (Ctrl+Shift+8)" aria-label="Bulleted list"><svg class="icon" aria-hidden="true"><use href="/icons.svg#bulleted-list"/></svg></button><button data-action="orderedList" title="Numbered list (Ctrl+Shift+7)" aria-label="Numbered list"><svg class="icon" aria-hidden="true"><use href="/icons.svg#numbered-list"/></svg></button></span><span class="segments"><button data-action="outdent" title="Less indent" aria-label="Less indent"><svg class="icon" aria-hidden="true"><use href="/icons.svg#outdent"/></svg></button><button data-action="indent" title="More indent" aria-label="More indent"><svg class="icon" aria-hidden="true"><use href="/icons.svg#indent"/></svg></button></span></div>
+                <div class="line"><span class="segments"><button data-action="align-left" title="Align left" aria-label="Align left"><svg class="icon" aria-hidden="true"><use href="/icons.svg#align-left"/></svg></button><button data-action="align-center" title="Center" aria-label="Center"><svg class="icon" aria-hidden="true"><use href="/icons.svg#align-center"/></svg></button><button data-action="align-right" title="Align right" aria-label="Align right"><svg class="icon" aria-hidden="true"><use href="/icons.svg#align-right"/></svg></button><button data-action="align-justify" title="Justify" aria-label="Justify"><svg class="icon" aria-hidden="true"><use href="/icons.svg#align-justify"/></svg></button></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#line-spacing"/></svg><select id="line" aria-label="Line spacing" title="Line spacing"><option value="">Spacing</option><option value="1">1.0</option><option value="1.5">1.5</option><option value="2">2.0</option></select></div>
+                </div>
+                <span class="label" aria-hidden="true">Paragraph</span>
+              </div>
+              <div class="group" role="group" aria-label="Styles">
+                <div class="lines">
+                <div class="line"><button data-action="style-0" class="style">Normal</button><button data-action="style-1" class="style">Heading 1</button></div>
+                <div class="line"><button data-action="style-2" class="style">Heading 2</button><button data-action="style-3" class="style">Heading 3</button></div>
+                </div>
+                <span class="label" aria-hidden="true">Styles</span>
+              </div>
+              <div class="group" role="group" aria-label="Editing">
+                <div class="lines">
+                <div class="line"><button type="button" data-find title="Find (Ctrl+F)">Find</button></div>
+                <div class="line"><button type="button" data-find="replace" title="Replace (Ctrl+H)">Replace</button></div>
+                </div>
+                <span class="label" aria-hidden="true">Editing</span>
+              </div>
+            </div>
+          </div>
+          <div id="panel-insert" class="ribbon" role="tabpanel" aria-labelledby="tab-insert" hidden>
+            <div class="groups" role="toolbar" aria-label="Insert">
+              <div class="group" role="group" aria-label="Tables">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" data-action="table"><svg class="icon" aria-hidden="true"><use href="/icons.svg#table"/></svg><span>Table</span></button></div>
+                </div>
+                <span class="label" aria-hidden="true">Tables</span>
+              </div>
+              <div class="group" role="group" aria-label="Illustrations">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" data-action="image" title="PNG, JPEG or WebP"><svg class="icon" aria-hidden="true"><use href="/icons.svg#image"/></svg><span>Image</span></button></div>
+                </div>
+                <span class="label" aria-hidden="true">Illustrations</span>
+              </div>
+              <div class="group" role="group" aria-label="Links">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" data-action="link" title="Link (Ctrl+K)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#link"/></svg><span>Link</span></button></div>
+                </div>
+                <span class="label" aria-hidden="true">Links</span>
+              </div>
+              <div class="group" role="group" aria-label="Symbols">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" data-action="formula" title="Write an equation in LaTeX (Alt+=)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#equation"/></svg><span>Equation</span></button><button type="button" class="big" popovertarget="symbols"><svg class="icon" aria-hidden="true"><use href="/icons.svg#symbol"/></svg><span>Symbol</span></button></div>
+                </div>
+                <span class="label" aria-hidden="true">Symbols</span>
+              </div>
+              <div class="group" role="group" aria-label="Blocks">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" data-action="blockquote"><svg class="icon" aria-hidden="true"><use href="/icons.svg#quote"/></svg><span>Quote</span></button><button type="button" class="big" data-action="codeBlock"><svg class="icon" aria-hidden="true"><use href="/icons.svg#code"/></svg><span>Code block</span></button><button type="button" class="big" data-action="horizontalRule" title="A horizontal line"><svg class="icon" aria-hidden="true"><use href="/icons.svg#line"/></svg><span>Line</span></button><button type="button" class="big" data-action="pageBreak" title="Page break (Ctrl+Enter)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#page-break"/></svg><span>Page break</span></button></div>
+                </div>
+                <span class="label" aria-hidden="true">Blocks</span>
+              </div>
+            </div>
+          </div>
+          <div id="panel-review" class="ribbon" role="tabpanel" aria-labelledby="tab-review" hidden>
+            <div class="groups" role="toolbar" aria-label="Review">
+              <div class="group" role="group" aria-label="Comments">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" id="new-comment" data-for="editor" title="Select text first to quote it"><svg class="icon" aria-hidden="true"><use href="/icons.svg#new-comment"/></svg><span>New comment</span></button><button type="button" class="big" id="show-comments"><svg class="icon" aria-hidden="true"><use href="/icons.svg#show-comments"/></svg><span>Show comments</span></button></div>
+                </div>
+                <span class="label" aria-hidden="true">Comments</span>
+              </div>
+              <div class="group" role="group" aria-label="Search">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" data-find title="Find (Ctrl+F)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#find"/></svg><span>Find</span></button></div>
+                </div>
+                <span class="label" aria-hidden="true">Search</span>
+              </div>
+            </div>
+          </div>
+          <div id="panel-view" class="ribbon" role="tabpanel" aria-labelledby="tab-view" hidden>
+            <form class="groups" data-prefs aria-label="View">
+              <div class="group" role="group" aria-label="Theme">
+                <div class="lines">
+                <div class="line"><select name="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+                <div class="line"><label><input type="checkbox" name="colors" value="safe"> Color-safe</label></div>
+                </div>
+                <span class="label" aria-hidden="true">Theme</span>
+              </div>
+              <div class="group" role="group" aria-label="Reading text">
+                <div class="lines">
+                <div class="line"><label>Font <select name="font"><option value="document">As in document</option><option value="sans">Sans</option><option value="serif">Source Serif</option><option value="legible">Atkinson Hyperlegible</option></select></label></div>
+                <div class="line"><label>Size <select name="size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label><label>Spacing <select name="spacing"><option value="normal">Normal</option><option value="comfortable">Comfortable</option></select></label></div>
+                </div>
+                <span class="label" aria-hidden="true">Reading text</span>
+              </div>
+              <div class="group" role="group" aria-label="Show">
+                <div class="lines">
+                <div class="line"><button type="button" class="big" id="show-outline" aria-pressed="false" aria-controls="outline"><svg class="icon" aria-hidden="true"><use href="/icons.svg#headings"/></svg><span>Headings</span></button><button type="button" class="big" id="show-shortcuts"><svg class="icon" aria-hidden="true"><use href="/icons.svg#keyboard"/></svg><span>Shortcuts</span></button></div>
+                </div>
+                <span class="label" aria-hidden="true">Show</span>
+              </div>
+              <div class="group" role="group" aria-label="Only for you">
+                <div class="lines">
+                <div class="line"><span class="hint note">Kept in this browser. The document does not change.</span></div>
+                <div class="line"><button type="reset" class="small">Reset</button></div>
+                </div>
+                <span class="label" aria-hidden="true">Only for you</span>
+              </div>
+            </form>
+          </div>
+          <div id="panel-table" class="ribbon" role="tabpanel" aria-labelledby="tab-table" hidden>
+            <div class="groups" role="toolbar" aria-label="Table">
+              <div class="group" role="group" aria-label="Insert">
+                <div class="lines">
+                <div class="line"><button data-tool="addRowBefore" title="Insert a row above">Row above</button><button data-tool="addRowAfter" title="Insert a row below">Row below</button></div>
+                <div class="line"><button data-tool="addColumnBefore" title="Insert a column to the left">Column left</button><button data-tool="addColumnAfter" title="Insert a column to the right">Column right</button></div>
+                </div>
+                <span class="label" aria-hidden="true">Insert</span>
+              </div>
+              <div class="group" role="group" aria-label="Delete">
+                <div class="lines">
+                <div class="line"><button data-tool="deleteRow" title="Delete this row">Delete row</button><button data-tool="deleteTable" title="Delete the whole table">Delete table</button></div>
+                <div class="line"><button data-tool="deleteColumn" title="Delete this column">Delete column</button></div>
+                </div>
+                <span class="label" aria-hidden="true">Delete</span>
+              </div>
+              <div class="group" role="group" aria-label="Options">
+                <div class="lines">
+                <div class="line"><button data-tool="toggleHeaderRow" title="Turn the header row on or off">Header row</button></div>
+                </div>
+                <span class="label" aria-hidden="true">Options</span>
+              </div>
+            </div>
+          </div>
+          <div id="panel-picture" class="ribbon" role="tabpanel" aria-labelledby="tab-picture" hidden>
+            <div class="groups" role="toolbar" aria-label="Picture">
+              <div class="group" role="group" aria-label="Size">
+                <div class="lines">
+                <div class="line"><span class="segments"><button data-width="small">Small</button><button data-width="medium">Medium</button><button data-width="">Full width</button></span></div>
+                </div>
+                <span class="label" aria-hidden="true">Size</span>
+              </div>
+              <div class="group" role="group" aria-label="Description">
+                <div class="lines">
+                <div class="line"><button id="edit-alt" title="Text for people who cannot see the image">Description</button></div>
+                </div>
+                <span class="label" aria-hidden="true">Description</span>
+              </div>
+              <div class="group" role="group" aria-label="Remove">
+                <div class="lines">
+                <div class="line"><button id="remove-object">Remove image</button></div>
+                </div>
+                <span class="label" aria-hidden="true">Remove</span>
+              </div>
+            </div>
+          </div>
+
+        <div id="find" role="search" aria-label="Find in this document" hidden>
+          <input id="find-text" aria-label="Find" placeholder="Find" autocomplete="off" maxlength="200">
+          <button type="button" id="find-previous" class="small" title="Previous (Shift+Enter)">Previous</button>
+          <button type="button" id="find-next" class="small" title="Next (Enter)">Next</button>
+          <output id="find-count" for="find-text"></output>
+          <label><input id="find-case" type="checkbox"> Match case</label>
+          <span id="replace-row">
+            <input id="replace-text" aria-label="Replace with" placeholder="Replace with" autocomplete="off" maxlength="200">
+            <button type="button" id="replace-one" class="small">Replace</button>
+            <button type="button" id="replace-all" class="small">Replace all</button>
+          </span>
+          <button type="button" id="find-close" class="small">Close</button>
+        </div>
+        <div id="conflict" class="conflict" role="alert" hidden>
+          <strong>⚠ Your last changes are not saved</strong>
+          <p id="conflict-text"></p>
+          <div class="row">
+            <button id="keep-copy" class="primary">Save my text as a copy</button>
+            <button id="combine" hidden>Combine both</button>
+            <button id="view-latest"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div>
+          <div class="sheet">
+            <div id="editor"></div>
+          </div>
+          <p id="count" class="hint"></p>
+        </div>
+
+        <aside>
+        <section id="outline" aria-labelledby="outline-heading" hidden>
+          <h2 id="outline-heading">Headings</h2>
+          <ul id="outline-list"></ul>
+        </section>
+        <section aria-labelledby="sharing-heading">
+          <h2 id="sharing-heading" tabindex="-1">Who has access</h2>
+          <ul id="people"></ul>
+          <form id="share-form">
+            <label for="share-user">Share with</label>
+            <div class="row">
+              <select id="share-user"></select>
+              <select id="share-role" aria-label="What they can do"><option value="edit">Can edit</option><option value="view">Can view</option></select>
+              <button class="primary">Share</button>
+            </div>
+          </form>
+          <p id="sharing-text" class="hint"></p>
+        </section>
+        <section aria-labelledby="comments-heading">
+          <h2 id="comments-heading" tabindex="-1">Comments</h2>
+          <ul id="comments" class="comments"></ul>
+          <p id="comments-empty" class="hint">No open comments.</p>
+          <form id="comment-form">
+            <blockquote id="comment-quote" hidden></blockquote>
+            <textarea id="comment-text" rows="2" maxlength="2000" required aria-label="New comment" placeholder="Select text and write a comment"></textarea>
+            <button class="small">Comment</button>
+          </form>
+          <details id="resolved-box"><summary id="resolved-count"></summary><ul id="resolved" class="comments"></ul></details>
+        </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="history" aria-labelledby="history-heading">
+    <h2 id="history-heading">Version history</h2>
+    <p id="history-empty" class="hint">There are no older versions yet. They appear after the first change.</p>
+    <div class="history">
+      <div id="history-list" class="menu"></div>
+      <div id="history-text"></div>
+    </div>
+    <p class="hint">Changes of one person within five minutes are joined. The last 30 versions are kept, fewer in very long documents.</p>
+    <div class="row">
+      <button id="history-restore" class="primary">Restore this version</button>
+      <button id="history-close">Close</button>
+    </div>
+  </dialog>
+
+  <div id="sizes" class="swatches sizes" popover role="group" aria-label="Font size"><button type="button" data-size="8">8</button><button type="button" data-size="9">9</button><button type="button" data-size="10">10</button><button type="button" data-size="11">11</button><button type="button" data-size="12">12</button><button type="button" data-size="14">14</button><button type="button" data-size="16">16</button><button type="button" data-size="18">18</button><button type="button" data-size="20">20</button><button type="button" data-size="24">24</button><button type="button" data-size="28">28</button><button type="button" data-size="36">36</button><button type="button" data-size="48">48</button><button type="button" data-size="72">72</button></div>
+  <div id="symbols" class="swatches symbols" popover role="group" aria-label="Symbols"><button type="button">α</button><button type="button">β</button><button type="button">γ</button><button type="button">δ</button><button type="button">ε</button><button type="button">θ</button><button type="button">λ</button><button type="button">μ</button><button type="button">π</button><button type="button">ρ</button><button type="button">σ</button><button type="button">τ</button><button type="button">φ</button><button type="button">ψ</button><button type="button">ω</button><button type="button">Δ</button><button type="button">Σ</button><button type="button">Ω</button><button type="button">±</button><button type="button">×</button><button type="button">÷</button><button type="button">·</button><button type="button">≈</button><button type="button">≠</button><button type="button">≤</button><button type="button">≥</button><button type="button">∞</button><button type="button">√</button><button type="button">∂</button><button type="button">∇</button><button type="button">∫</button><button type="button">∑</button><button type="button">°</button><button type="button">′</button><button type="button">″</button><button type="button">→</button><button type="button">←</button><button type="button">↔</button><button type="button">⇒</button><button type="button">…</button><button type="button">•</button><button type="button">–</button><button type="button">—</button><button type="button">©</button><button type="button">®</button><button type="button">™</button><button type="button">€</button><button type="button">£</button><button type="button">¥</button><button type="button">¿</button><button type="button">¡</button><button type="button">§</button><button type="button">½</button><button type="button">¼</button><button type="button">✓</button><button type="button">✗</button></div>
+  <div id="paste-options" class="swatches" popover role="group" aria-label="Paste options"><button type="button" data-paste="source">Keep source formatting</button><button type="button" data-paste="merge">Merge formatting</button><button type="button" data-paste="text">Keep text only (Ctrl+Shift+V)</button><button type="button" data-paste="picture">Paste picture</button></div>
+  <div id="colors" class="swatches" popover role="group" aria-label="Text color"><button type="button" data-color="">Automatic</button><button type="button" data-color="red"><span data-color="red">Aa</span> Red</button><button type="button" data-color="orange"><span data-color="orange">Aa</span> Orange</button><button type="button" data-color="gold"><span data-color="gold">Aa</span> Gold</button><button type="button" data-color="brown"><span data-color="brown">Aa</span> Brown</button><button type="button" data-color="green"><span data-color="green">Aa</span> Green</button><button type="button" data-color="teal"><span data-color="teal">Aa</span> Teal</button><button type="button" data-color="sky"><span data-color="sky">Aa</span> Sky</button><button type="button" data-color="blue"><span data-color="blue">Aa</span> Blue</button><button type="button" data-color="indigo"><span data-color="indigo">Aa</span> Indigo</button><button type="button" data-color="purple"><span data-color="purple">Aa</span> Purple</button><button type="button" data-color="pink"><span data-color="pink">Aa</span> Pink</button><button type="button" data-color="gray"><span data-color="gray">Aa</span> Gray</button></div>
+  <div id="highlights" class="swatches" popover role="group" aria-label="Highlight"><button type="button" data-highlight="">No color</button><button type="button" data-highlight="yellow"><span data-highlight="yellow">Aa</span> Yellow</button><button type="button" data-highlight="orange"><span data-highlight="orange">Aa</span> Orange</button><button type="button" data-highlight="pink"><span data-highlight="pink">Aa</span> Pink</button><button type="button" data-highlight="purple"><span data-highlight="purple">Aa</span> Purple</button><button type="button" data-highlight="blue"><span data-highlight="blue">Aa</span> Blue</button><button type="button" data-highlight="turquoise"><span data-highlight="turquoise">Aa</span> Turquoise</button><button type="button" data-highlight="green"><span data-highlight="green">Aa</span> Green</button><button type="button" data-highlight="gray"><span data-highlight="gray">Aa</span> Gray</button></div>
+
+  <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Image to insert" hidden>
+  <input id="template-input" type="file" accept=".txt,.md,.docx" aria-label="File to use as a template" hidden>
+
+  <dialog id="templates" aria-labelledby="templates-heading">
+    <form method="dialog">
+      <h2 id="templates-heading">New document</h2>
+      <div id="template-list" class="cards"></div>
+      <h2>My templates</h2>
+      <div id="my-templates" class="cards"></div>
+      <p class="hint">Turn a .txt, .md or .docx file into a template. Only you see it. Images are left out.</p>
+      <div class="row">
+        <button type="button" id="add-template">Add a template from a file</button>
+        <button value="">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="prompt" aria-labelledby="prompt-label">
+    <form method="dialog">
+      <label id="prompt-label" for="prompt-text"></label>
+      <input id="prompt-text" maxlength="2000" autocomplete="off">
+      <p id="prompt-hint" class="hint"></p>
+      <div class="row">
+        <button value="yes" class="primary">Save</button>
+        <button id="prompt-remove" value="remove">Remove link</button>
+        <button value="">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="formula" aria-labelledby="formula-label">
+    <form id="formula-form" method="dialog">
+      <label id="formula-label" for="formula-text">Equation in LaTeX</label>
+      <div id="formula-examples" class="row" role="group" aria-label="Examples"></div>
+      <textarea id="formula-text" autofocus rows="3" maxlength="1000" spellcheck="false" autocomplete="off" aria-describedby="formula-problem"></textarea>
+      <div id="formula-preview" role="group" aria-label="Preview"></div>
+      <p id="formula-problem" class="hint" role="status"></p>
+      <label class="check"><input id="formula-block" type="checkbox"> On its own line</label>
+      <div class="row">
+        <button value="yes" class="primary">Save</button>
+        <button id="formula-remove" value="remove">Remove equation</button>
+        <button value="">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog" aria-labelledby="dialog-text">
+    <form method="dialog">
+      <p id="dialog-text"></p>
+      <div class="row">
+        <button id="dialog-yes" value="yes" class="primary"></button>
+        <button value="no">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="latest" aria-labelledby="latest-heading">
+    <h2 id="latest-heading"></h2>
+    <p id="latest-hint" class="hint"></p>
+    <div id="latest-text"></div>
+    <div class="row">
+      <button id="latest-use"></button>
+      <button id="latest-close" class="primary">Back to my text</button>
+    </div>
+  </dialog>
+  <dialog id="shortcuts" aria-labelledby="shortcuts-heading">
+    <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
+    <p class="hint">On a Mac, use Command instead of Ctrl.</p>
+    <table><tbody><tr><td>Save now</td><td>Ctrl+S</td></tr><tr><td>Undo, redo</td><td>Ctrl+Z, Ctrl+Y</td></tr><tr><td>Bold, italic, underline</td><td>Ctrl+B, Ctrl+I, Ctrl+U</td></tr><tr><td>Heading 1, 2 or 3, normal text</td><td>Ctrl+Alt+1, 2 or 3, Ctrl+Alt+0</td></tr><tr><td>Bullet list, numbered list</td><td>Ctrl+Shift+8, Ctrl+Shift+7</td></tr><tr><td>Superscript, subscript</td><td>Ctrl+. and Ctrl+,</td></tr><tr><td>Link</td><td>Ctrl+K</td></tr><tr><td>Equation</td><td>Alt+=</td></tr><tr><td>Page break</td><td>Ctrl+Enter</td></tr><tr><td>New line in the same paragraph</td><td>Shift+Enter</td></tr><tr><td>Paste, paste only the text</td><td>Ctrl+V, Ctrl+Shift+V</td></tr><tr><td>Find, replace</td><td>Ctrl+F, Ctrl+H</td></tr><tr><td>Print or save as PDF</td><td>Ctrl+P</td></tr></tbody></table>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
